@@ -287,6 +287,23 @@ body.horror #mbg{display:block}
 @keyframes fadeAway{to{opacity:0;filter:blur(8px)}}
 #scare::after{animation:reflash .08s steps(2) 2.4s 8}
 @keyframes reflash{50%{background:#a0000c88}}
+/* 1987 mega scare */
+#mega{position:absolute;inset:0;z-index:40;display:none;background:#000;overflow:hidden;pointer-events:none}
+#mega.on{display:block;animation:mflash .07s steps(2) 14,mshake .06s linear infinite}
+@keyframes mflash{50%{background:#fff;filter:invert(1)}}
+@keyframes mshake{0%{transform:translate(-1.5cqw,1cqw) rotate(-1deg)}50%{transform:translate(1.5cqw,-1cqw) rotate(1deg)}100%{transform:translate(-1cqw,1.5cqw)}}
+#mega svg{position:absolute;filter:brightness(.6) contrast(1.8) saturate(.3);transform-origin:50% 40%}
+#mega .m0{left:30%;top:-8%;width:40%;height:120%;z-index:3;animation:mlunge .35s cubic-bezier(.1,1.8,.3,1) both,mbig .5s ease-in 2.6s forwards}
+#mega .m1{left:-6%;top:6%;width:38%;height:110%;animation:mside .4s .25s both}
+#mega .m2{right:-6%;top:6%;width:38%;height:110%;animation:mside .4s .45s both}
+#mega .m3{left:22%;top:30%;width:22%;height:80%;z-index:4;animation:mpop .25s 1.4s both}
+@keyframes mlunge{from{transform:scale(.2)}to{transform:scale(1.25)}}
+@keyframes mbig{to{transform:scale(3.2) translateY(10%)}}
+@keyframes mside{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes mpop{from{transform:scale(0) rotate(-30deg)}to{transform:scale(1.4) rotate(8deg)}}
+#mega b{position:absolute;left:0;right:0;bottom:6%;z-index:6;text-align:center;font:400 9cqw Bungee,sans-serif;color:#d40d1d;letter-spacing:.08em;text-shadow:0 0 3cqw #f00;animation:mtxt .1s steps(2) infinite}
+@keyframes mtxt{50%{opacity:.3;transform:translateX(1cqw)}}
+#mega::after{content:"";position:absolute;inset:0;z-index:5;background:radial-gradient(ellipse,#0000 30%,#000c 80%),repeating-linear-gradient(#0000 0 5cqh,#ff00201a 5cqh 6cqh)}
 /* night code screen */
 #codeScr{display:none;flex-direction:row;gap:3cqw;align-items:center;justify-content:center;padding:2.4cqw 4cqw;text-align:left}
 #codeScr.on{display:flex}
@@ -478,7 +495,7 @@ body.horror #pad .go{background:#b3101e;color:#fff}
   <div id="phone"><h2><i>&#9742;</i>Message from Gus</h2><div id="ptxt"></div><div class="row"><button class="btn" id="bPhone">Got it, let's go!</button></div></div>
 </section>
 
-<div id="halluc"></div>
+<div id="halluc"></div><div id="mega"></div>
 <div id="toast"></div>
 <section id="ach" class="scr card"><h2>Achievements</h2><p id="achCount" style="font-size:max(13px,1.6cqw)"></p><div id="achGrid"></div><button class="btn" data-go="menu">Back</button></section>
 <section id="codeScr" class="scr card">
@@ -646,7 +663,7 @@ const ACH=[
  ['nodoor','Brave Heart','Survive a night without closing a door'],['saver','Power Saver','Finish a night with 50% power or more'],['close','Close Call','Finish a night with less than 5% power'],['survivor','Survivor','Survive 10 nights in total'],
  ['bonk','Shut Out','Block Dolly with the left door'],['slam','Door Slammer','Block them at the door 15 times'],['freeze','Eyes On You','Freeze them on camera 30 times'],['seen','Did You See That?','See 5 things that were not really there'],
  ['light','Scared Off','Drive them away with the light 10 times'],['squeak','Squeaky','Squeeze the rubber duck 30 times'],
- ['caught','Met Everyone','Get caught by all four of them'],['dark','Lights Out','Get caught when the power runs out'],['rules','Rule Maker','Beat a custom night'],['codes','Code Breaker','Find 5 secret night codes'],['code9','Wide Awake','Survive night code 9999'],
+ ['caught','Met Everyone','Get caught by all four of them'],['dark','Lights Out','Get caught when the power runs out'],['rules','Rule Maker','Beat a custom night'],['codes','Code Breaker','Find 5 secret night codes'],['code9','Wide Awake','Survive night code 9999'],['big','Never Again','Live through the 1987 scare'],
  ['night','Nightmare','Beat a custom night with every one of them on 20']];
 const trophy=c=>`<svg viewBox="0 0 40 40"><path d="M10 6h20v8a10 10 0 0 1-20 0z" fill="${c}"/><path d="M10 9H5a5 5 0 0 0 6 8M30 9h5a5 5 0 0 1-6 8" stroke="${c}" stroke-width="3" fill="none"/><rect x="17" y="23" width="6" height="6" fill="${c}"/><rect x="12" y="29" width="16" height="5" rx="2" fill="${c}"/><path d="M16 10l2 3 3-5" stroke="#0006" stroke-width="2" fill="none"/></svg>`;
 function unlock(id){
@@ -668,7 +685,7 @@ function achScreen(){
   show('ach');
 }
 /* ---------- night codes ---------- */
-const SECRETS={'0000':['Quiet Night','Everyone is asleep... until 5 AM.'],'1931':['Opening Day','Old film. The asylum the year it opened.'],'1031':['Halloween','Pumpkin heads and orange lights.'],'2512':['Silent Night','Snow is falling. Santa hats for everyone.'],'1111':['Clones','Every one of them is the Orderly.'],'4040':['Lost Signal','Only one camera still works. It changes every hour.'],'7777':['Lucky Sevens','Your power slowly recharges.'],'9999':['Nightmare','Everything, all at once.'],'0606':["Dolly's Birthday",'Only Dolly. Party hats.'],'1313':['Unlucky','Doors jam, lights burn out, and the Shade is hungry.']};
+const SECRETS={'0000':['Quiet Night','Everyone is asleep... until 5 AM.'],'1931':['Opening Day','Old film. The asylum the year it opened.'],'1031':['Halloween','Pumpkin heads and orange lights.'],'2512':['Silent Night','Snow is falling. Santa hats for everyone.'],'1111':['Clones','Every one of them is the Orderly.'],'4040':['Lost Signal','Only one camera still works. It changes every hour.'],'7777':['Lucky Sevens','Your power slowly recharges.'],'9999':['Nightmare','Everything, all at once.'],'0606':["Dolly's Birthday",'Only Dolly. Party hats.'],'1313':['Unlucky','Doors jam, lights burn out, and the Shade is hungry.'],'1987':['The Big One','A quiet night. Too quiet. Keep your eyes open.']};
 const ROSTER=[['everyone',[1,1,1,1]],['the Orderly only',[1,0,0,0]],['the Nurse only',[0,1,0,0]],['the Shade only',[0,0,1,0]],['Dolly only',[0,0,0,1]],['the Orderly and the Nurse',[1,1,0,0]],['the Shade and Dolly',[0,0,1,1]],['everyone but Dolly',[1,1,1,0]],['everyone, moving fast',[1,1,1,1]],['everyone, swarming',[1,1,1,1]]];
 const VIS=['normal look','red alarm lights','VHS tape','thick fog','strobe lights','black and white','flipping cameras','giant heads','thermal cameras','glitch storm','old film','orange glow','snow'];
 const RULE=['normal rules','power drains twice as fast','unlimited power','doors jam open','lights burn out fast','they move even on camera','short night','long night','Dolly winds up fast','they start close'];
@@ -685,6 +702,7 @@ function decode(c){
   if(c==='9999'){o.ag=20;o.speed=1.5;o.vis=9;o.rule=0}
   if(c==='0606'){o.hat='party';o.ro=4;o.ag=14}
   if(c==='1313'){o.unlucky=true;o.rule=0}
+  if(c==='1987'){o.big=true;o.ro=0;o.ag=4;o.vis=1;o.rule=0}
   const r=ROSTER[o.ro][1];o.lv=r.map((on,i)=>on&&o.ag?Math.max(1,Math.min(20,o.ag-[0,1,1,2][i])):0);
   return o;
 }
@@ -973,6 +991,7 @@ function attack(k){
   $('#cam').classList.remove('on');$('#phone').classList.remove('on');
   const who=k==='dark'?'pogo':k;
   if(k==='dark')unlock('dark');save.stats.caught[who]=1;store();if(KEYS.every(x=>save.stats.caught[x]))unlock('caught');
+  if(S.code&&S.code.big){megaScare(true);setTimeout(()=>$('#mega').classList.remove('on'),4400)}
   $('#scareArt').innerHTML=`<g class="fig">${artFull(who,true)}</g>`;const sw=$('#sw');sw.style.animation='none';void sw.offsetWidth;sw.style.animation='';setTimeout(()=>{if($('#scare').classList.contains('on')){SND.scare();noise(.4,.8,0,2500)}},2400);
   show('scare');amb(false);setTimeout(()=>{if(master){master.gain.setValueAtTime(1.15,AC.currentTime);master.gain.setValueAtTime(.8,AC.currentTime+2.2)}SND.scare()},230);
   setTimeout(()=>{
@@ -1063,6 +1082,21 @@ function codeTick(dt,C){
   if(C.rule===3||C.unlucky){S.jamT-=dt;if(S.jamT<=0){S.jamT=9+R()*10;const d=R()<.5?'dL':'dR';if(S[d]){S[d]=false;SND.door(d==='dL'?-.8:.8);alertMsg(`The ${d==='dL'?'left':'right'} door jammed open!`);renderOffice()}}}
   if(C.rule===4||C.unlucky){if(S.lL||S.lR){S.lightT+=dt;if(S.lightT>1.6){S.lL=S.lR=false;S.lightT=0;tone(90,.2,'square',.1);renderOffice()}}else S.lightT=0}
   if(C.vis===9){S.hal=Math.min(S.hal??9,9)}
+  if(C.big&&!S.megaDone){S.megaAt=S.megaAt??HOUR*(1.4+R()*1.6);
+    if(S.t>S.megaAt-6&&!S.megaWarn){S.megaWarn=true;amb(false);SND.breath(0)}
+    if(S.t>S.megaAt-2.5&&!S.megaFl){S.megaFl=true;$('#office').classList.add('out');setTimeout(()=>$('#office').classList.remove('out'),180);setTimeout(()=>$('#office').classList.add('out'),420);setTimeout(()=>$('#office').classList.remove('out'),600)}
+    if(S.t>=S.megaAt)megaScare()}
+}
+function megaArt(){const ks=['pogo','rusty','mabel','gizmo'],o=[1,0,2,3];return o.map((k,i)=>`<svg class="m${i}" viewBox="0 0 200 260"><g class="fig">${artFull(ks[k],true)}</g></svg>`).join('')}
+function megaScare(fatal){
+  const g=$('#mega');S.megaDone=true;if(!fatal){S.paused=true;S.cam=false;$('#cam').classList.remove('on')}
+  g.innerHTML=megaArt()+`<b>${H?'1987':'BOO!'}</b>`;g.classList.remove('on');void g.offsetWidth;g.classList.add('on');
+  if(master){master.gain.setValueAtTime(1.4,AC.currentTime);master.gain.setValueAtTime(.8,AC.currentTime+4)}
+  SND.scare();setTimeout(()=>SND.scare(),700);setTimeout(()=>{SND.scare();noise(.6,.9,0,2500)},2600);if(navigator.vibrate)navigator.vibrate([400,100,600]);
+  if(fatal)return;
+  setTimeout(()=>{g.classList.remove('on');g.innerHTML='';if(!S.done){S.paused=false;unlock('big');amb(true);renderOffice();
+    for(const k of KEYS){const m=S.m[k]||S.g;if(m)m.lv=Math.max(m.lv||0,9)}if(S.g){S.g.lv=Math.max(S.g.lv||0,9)}
+    alertMsg(H?'...that was only the beginning. They are ALL awake now.':'Ha! Gotcha! Now everyone wants to play!')}},4200);
 }
 /* ---------- loop ---------- */
 function tick(dt){
